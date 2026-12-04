@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18120d"><title>每一次小变化，都值得被记下来 · 嗷呜健康提案</title><link rel="stylesheet" href="https://paw-health-proposal-zyx.honeycart7.chatgpt.site/proposal.css">
+<style>
+.features{position:relative;isolation:isolate}
+.features-heading,.feature{position:relative;z-index:1}
+.health-goo{position:absolute;inset:0;z-index:0;pointer-events:none;filter:url(#health-goo-filter);opacity:.38}
+.health-goo-highlight{position:absolute;border-radius:24px;background:#e4b251;box-shadow:0 0 28px #eec665aa;transition:top .6s cubic-bezier(.2,.8,.2,1),left .6s,width .6s,height .6s}
+.health-goo-dot{position:absolute;width:10px;height:10px;border-radius:50%;background:#f1c765;animation:health-goo-burst .65s ease-out both}
+@keyframes health-goo-burst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.15)}}
+.features .feature{transition:border-color .45s,background .45s,box-shadow .45s,transform .3s}
+.features .feature:hover{transform:translateX(3px)}
+.features .feature.active{background:rgba(39,27,17,.92);border-color:#e8bf65;box-shadow:inset 3px 0 #f4ce76,0 0 18px #d6ac4b1a}
+@media(prefers-reduced-motion:reduce){.health-goo-highlight{transition:none}.health-goo-dot{display:none}.features .feature:hover{transform:none}}
+</style></head>
+<body>
+<svg class="icons" aria-hidden="true"><defs>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M8 5l2-2h4l2 2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path><circle cx="12" cy="12" r="4"></circle></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 2v6m10-6v6M3 11h18m-13 5h2m4 0h2"></path></symbol>
+<symbol id="report" viewBox="0 0 24 24"><path d="M6 3h12v18H6ZM9 8h6m-6 9v-4m3 4v-6m3 6v-3"></path></symbol>
+<symbol id="paw" viewBox="0 0 24 24"><path d="M8 15c2-4 6-4 8 0 4 5 0 8-4 5-4 3-8 0-4-5Z"></path><ellipse cx="5" cy="9" rx="2" ry="3" transform="rotate(-25 5 9)"></ellipse><ellipse cx="10" cy="5" rx="2" ry="3"></ellipse><ellipse cx="16" cy="5" rx="2" ry="3"></ellipse><ellipse cx="20" cy="10" rx="2" ry="3" transform="rotate(25 20 10)"></ellipse></symbol>
+<filter id="health-goo-filter"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7"/></filter>
+</defs></svg>
+<div class="page-shell">
+<header class="masthead"><a class="brand" href="https://paw-health-diary-zyx.honeycart7.chatgpt.site/" target="_blank" rel="noopener"><svg><use href="#paw"></use></svg><span>小狗朋友集<small>PAW FRIENDS / 嗷呜</small></span></a><div class="chapter"><strong>健康手记</strong></div></header>
+<main class="composition">
+<section class="story"><div class="eyebrow">04 / 健康 · 日常观察与长期记录</div><h1>每一次小变化，<br>都值得<br><em>被记下来。</em></h1><p class="intro">从便便、皮肤毛发的日常变化出发，<br class="desktop-break">把当下的关心，积累成可回看的健康手记。</p><div class="journey" aria-label="目标使用路径"><span>提问</span><i></i><span>记录</span><i></i><span>回看</span></div><div class="value"><span class="value-mark">✦</span><p>发现变化时，有观察方向。<br>回顾状态时，有记录可循。</p></div></section>
+<section class="demo" aria-label="产品手机样机"><div class="halo"></div><div class="phone"><div class="speaker" aria-hidden="true"></div><div class="screen"><iframe id="product-frame" title="嗷呜产品原型：拍照问问" src="https://paw-health-diary-zyx.honeycart7.chatgpt.site/"></iframe></div><div class="home-indicator" aria-hidden="true"></div></div><div class="demo-caption"><span class="live-dot"></span><span id="screen-caption" aria-live="polite">拍照问问 · 页面内可滚动查看</span></div><div class="demo-tabs" aria-label="选择样机页面"><button data-view="ask" aria-pressed="true">拍照问问</button><button data-view="calendar" aria-pressed="false">便便日历</button><button data-view="report" aria-pressed="false">长期报告</button></div></section>
+<section class="features" aria-label="健康功能介绍"><div class="features-heading">把关心，变成连续的日常 <span>THREE MOMENTS OF CARE</span></div>
+<button class="feature active" data-view="ask" aria-pressed="true"><span class="feature-icon"><svg><use href="#camera"></use></svg></span><span class="feature-copy"><span class="scene">发现变化 · 想问一问</span><strong>拍照问问</strong><span class="description">围绕便便、皮肤毛发，结合照片与文字提问，梳理观察细节和后续关注方向。</span><span class="benefit">让第一次提问更容易</span></span><span class="feature-select">查看</span></button>
+<button class="feature" data-view="calendar" aria-pressed="false"><span class="feature-icon"><svg><use href="#calendar"></use></svg></span><span class="feature-copy"><span class="scene">日常观察 · 留下足迹</span><strong>便便日历</strong><span class="description">以日期和贴纸呈现每日打卡，让零散观察有时间坐标，记录过的日子一目了然。</span><span class="benefit">让日常记录更直观</span></span><span class="feature-select">查看</span></button>
+<button class="feature" data-view="report" aria-pressed="false"><span class="feature-icon"><svg><use href="#report"></use></svg></span><span class="feature-copy"><span class="scene">阶段回顾 · 看见变化</span><strong>长期状态报告</strong><span class="description">汇总便便、皮肤毛发及体重、食欲、饮水和活动记录，回看趋势与重要事件。</span><span class="benefit">让状态回顾有据可循</span></span><span class="feature-select">查看</span></button>
+</section></main>
+<footer><p class="closing">每一份关心，<span>都有迹可循。</span></p><p class="prototype-note">功能原型 · AI 尚未接入；报告数据及部分日历贴纸为示例，记录联动待实现。<br>AI 辅助日常观察，不替代兽医诊断。</p><span class="page-number">04 <small>/ HEALTH</small></span></footer>
+</div>
+<script src="https://paw-health-proposal-zyx.honeycart7.chatgpt.site/proposal.js"></script>
+<script>
+(function(){'use strict';var area=document.querySelector('.features'),cards=Array.from(area.querySelectorAll('.feature')),reduced=matchMedia('(prefers-reduced-motion:reduce)');var layer=document.createElement('div');layer.className='health-goo';layer.setAttribute('aria-hidden','true');var blob=document.createElement('div');blob.className='health-goo-highlight';layer.appendChild(blob);area.insertBefore(layer,cards[0]);var active=0;
+function place(){var root=area.getBoundingClientRect(),r=cards[active].getBoundingClientRect(),sx=root.width/area.offsetWidth||1,sy=root.height/area.offsetHeight||sx;blob.style.left=((r.left-root.left)/sx-4)+'px';blob.style.top=((r.top-root.top)/sy-4)+'px';blob.style.width=(r.width/sx+8)+'px';blob.style.height=(r.height/sy+8)+'px'}
+function select(index,burst){if(index<0||index>=cards.length)return;var change=active!==index;active=index;place();if(change&&burst&&!reduced.matches){var root=area.getBoundingClientRect(),r=cards[index].getBoundingClientRect(),sx=root.width/area.offsetWidth||1,sy=root.height/area.offsetHeight||sx,x=(r.left-root.left)/sx,y=(r.top-root.top+r.height/2)/sy;for(var i=0;i<15;i++){var dot=document.createElement('i'),a=Math.PI/2+i*Math.PI/14,d=20+Math.random()*36;dot.className='health-goo-dot';dot.style.left=x+'px';dot.style.top=y+'px';dot.style.setProperty('--dx',Math.cos(a)*d+'px');dot.style.setProperty('--dy',Math.sin(a)*d+'px');layer.appendChild(dot);setTimeout(function(e){e.remove()},700,dot)}}}
+cards.forEach(function(card,i){card.addEventListener('click',function(){select(i,true)});card.addEventListener('focus',function(){select(i,true)})});document.querySelectorAll('.demo-tabs [data-view]').forEach(function(tab){tab.addEventListener('click',function(){select(cards.findIndex(function(c){return c.dataset.view===tab.dataset.view}),true)})});addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);select(0,false);
+})();
+</script></body></html>
