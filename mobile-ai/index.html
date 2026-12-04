@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嗷呜 · AI 看照片</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffaf2;color:#382d25;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;line-height:1.6}main{max-width:600px;margin:auto;padding:28px 20px 65px}.brand{font-weight:800;color:#c4772f}.tag{display:inline-block;padding:5px 12px;background:#fff1d4;border-radius:40px;color:#9b611d;font-size:14px}h1{line-height:1.2;font-size:clamp(30px,8vw,44px);margin:16px 0 10px}p{margin:8px 0}.muted{color:#76675b}.card{background:white;border:1px solid #efe2d1;border-radius:22px;padding:20px;margin-top:20px;box-shadow:0 8px 28px #7250260a}label.upload{display:flex;min-height:172px;border:2px dashed #e6c9a1;border-radius:16px;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:#fffbf5;overflow:hidden}input[type=file]{position:absolute;width:1px;height:1px;opacity:0}#preview{display:none;max-width:100%;max-height:330px;object-fit:contain}.steps{font-size:14px}.btn{width:100%;border:0;border-radius:15px;padding:15px;font:inherit;font-weight:750;background:#f3bb4e;color:#3a291b;cursor:pointer;margin-top:16px}.btn:disabled{opacity:.5;cursor:not-allowed}.status{padding:12px;border-radius:12px;background:#fff6e6;font-size:14px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}.result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}.warning{font-size:14px;color:#775948}.back{display:inline-block;margin-top:22px;color:#9b611d}progress{width:100%;height:8px;accent-color:#d89a32}
+</style></head>
+<body><main><div class="brand">🐾 嗷呜</div><p class="tag">免费试验 · 设备本地运行</p><h1>让 AI 看看<br>你的毛孩子</h1><p class="muted">选一张照片，体验 AI 描述照片里的内容。</p>
+<div class="card"><label class="upload" for="photo"><span id="placeholder">＋ 选择宠物照片<br><small>点击这里，从相册选择</small></span><img id="preview" alt="选择的宠物照片预览"></label><input id="photo" type="file" accept="image/*"><button id="start" class="btn" disabled>让 AI 看看</button><div id="status" class="status" role="status">先选择一张照片。</div><progress id="progress" hidden max="100"></progress></div>
+<div class="card"><strong>AI 看到了什么</strong><p id="result" class="result muted">分析完成后，结果会显示在这里。</p><p class="warning">这是通用图片描述模型，不具备兽医诊断能力，可能看错或漏掉异常；不能根据结果判断健康或安排治疗。发现异常请咨询兽医。</p></div>
+<div class="card steps"><strong>第一次使用请注意</strong><p>需要下载体积较大的免费开源模型，建议连接 Wi-Fi 并保持页面打开。是否能运行取决于手机浏览器和设备性能。</p><p>照片在你的设备上处理，不上传给模型服务；页面和模型文件需要从互联网下载。结果主要为英文，可能不准确。</p></div><a class="back" href="../mobile/">返回嗷呜手机体验</a></main>
+<script type="module">
+const photo = document.querySelector('#photo'), preview = document.querySelector('#preview'), placeholder = document.querySelector('#placeholder'), start = document.querySelector('#start'), status = document.querySelector('#status'), result = document.querySelector('#result'), progress = document.querySelector('#progress');
+let imageURL, engine, busy = false;
+photo.addEventListener('change', () => { const file = photo.files?.[0]; if (!file) return; if (imageURL) URL.revokeObjectURL(imageURL); imageURL = URL.createObjectURL(file); preview.src = imageURL; preview.style.display = 'block'; placeholder.style.display = 'none'; start.disabled = false; status.textContent = '照片已选好。点击按钮开始下载模型并分析。'; result.textContent = '分析完成后，结果会显示在这里。'; });
+start.addEventListener('click', async () => {
+ if (busy || !imageURL) return; busy = true; start.disabled = true; photo.disabled = true; result.textContent = '正在准备，请稍候…';
+ try {
+  if (!navigator.gpu || !(await navigator.gpu.requestAdapter())) throw new Error('这台设备或浏览器暂不支持 WebGPU。请换一个支持 WebGPU 的浏览器或电脑试试。');
+  if (!engine) {
+   status.textContent = '正在连接开源模型，首次下载较大，请保持页面打开…'; progress.hidden = false;
+   const lib = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1');
+   const modelId = 'HuggingFaceTB/SmolVLM-256M-Instruct';
+   const onProgress = (p) => { if (p.status === 'progress' && Number.isFinite(p.progress)) { progress.value = p.progress; status.textContent = `正在下载模型文件：${Math.round(p.progress)}%\n首次下载较大，请保持页面打开。`; } else if (p.status === 'ready') { status.textContent = '模型加载中，请稍候…'; } };
+   const [processor, model] = await Promise.all([lib.AutoProcessor.from_pretrained(modelId,{progress_callback:onProgress}),lib.AutoModelForVision2Seq.from_pretrained(modelId,{device:'webgpu',dtype:'fp32',progress_callback:onProgress})]);
+   engine = {lib,processor,model};
+  }
+  progress.hidden = true; status.textContent = '模型已加载，正在看照片，可能需要等待一会儿…';
+  const {lib,processor,model} = engine;
+  const messages = [{role:'user',content:[{type:'image',image:imageURL},{type:'text',text:'Describe what is visibly shown in this image in one or two short sentences. Do not guess a diagnosis.'}]}];
+  const image = await lib.load_image(imageURL);
+  const prompt = processor.apply_chat_template(messages,{add_generation_prompt:true});
+  const inputs = await processor(prompt,[image],{do_image_splitting:false});
+  const output = await model.generate({...inputs,max_new_tokens:100,do_sample:false,repetition_penalty:1.1});
+  const tokens = output[0].slice(inputs.input_ids.dims[1]);
+  const description = processor.tokenizer.decode(tokens,{skip_special_tokens:true}).trim();
+  if (!description) throw new Error('模型没有返回描述，请换一张照片重试。');
+  result.textContent = description; result.classList.remove('muted'); status.textContent = '分析完成。结果为模型自动生成的英文描述，请自行核对。';
+ } catch(e) { console.error(e); progress.hidden = true; status.textContent = '暂时无法完成：' + (e?.message || String(e)) + '\n请检查浏览器兼容性、网络或可用内存后重试。'; result.textContent = '本次没有得到 AI 结果。'; engine = null; }
+ finally { busy = false; photo.disabled = false; start.disabled = !imageURL; }
+});
+</script></body></html>
