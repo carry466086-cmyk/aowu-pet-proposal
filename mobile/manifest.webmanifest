@@ -1,0 +1,18 @@
+{
+  "name": "嗷呜 · 宠物时光",
+  "short_name": "嗷呜",
+  "description": "记录宠物的真实生活，收藏和对比照片。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f9f6f0",
+  "theme_color": "#f9f6f0",
+  "icons": [
+    {
+      "src": "./assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
