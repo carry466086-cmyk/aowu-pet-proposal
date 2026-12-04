@@ -32,9 +32,10 @@ start.addEventListener('click', async () => {
   const image = await lib.load_image(imageURL);
   const prompt = processor.apply_chat_template(messages,{add_generation_prompt:true});
   const inputs = await processor(prompt,[image],{do_image_splitting:false});
-  const output = await model.generate({...inputs,max_new_tokens:100,do_sample:false,repetition_penalty:1.1});
-  const tokens = output[0].slice(inputs.input_ids.dims[1]);
-  const description = processor.tokenizer.decode(tokens,{skip_special_tokens:true}).trim();
+  let generated = '';
+  const streamer = new lib.TextStreamer(processor.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:chunk => { generated += chunk; result.textContent = generated; }});
+  await model.generate({...inputs,max_new_tokens:100,do_sample:false,repetition_penalty:1.1,streamer});
+  const description = generated.trim();
   if (!description) throw new Error('模型没有返回描述，请换一张照片重试。');
   result.textContent = description; result.classList.remove('muted'); status.textContent = '分析完成。结果为模型自动生成的英文描述，请自行核对。';
  } catch(e) { console.error(e); progress.hidden = true; status.textContent = '暂时无法完成：' + (e?.message || String(e)) + '\n请检查浏览器兼容性、网络或可用内存后重试。'; result.textContent = '本次没有得到 AI 结果。'; engine = null; }
